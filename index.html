@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Jogo da Velha com Dado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Jogo da Velha com Dado</h1>
+            <p class="status">Tire o dado e clique na casa vazia da coluna sorteada (linha 1 = topo)</p>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="info-section player-names-section">
+            <div class="info-title">Nomes dos jogadores</div>
+            <div class="player-names-fields">
+                <label class="player-name-field">
+                    <span class="player-name-field__label">Jogador 1 <span class="sym-x">X</span></span>
+                    <input
+                        type="text"
+                        id="customNameX"
+                        maxlength="28"
+                        placeholder="Ex.: Ana"
+                        autocomplete="nickname"
+                    />
+                </label>
+                <label class="player-name-field">
+                    <span class="player-name-field__label">Jogador 2 <span class="sym-o">O</span></span>
+                    <input
+                        type="text"
+                        id="customNameO"
+                        maxlength="28"
+                        placeholder="Ex.: Bruno"
+                        autocomplete="nickname"
+                    />
+                </label>
+            </div>
+        </div>
+
+        <div class="info-section player-turn-panel">
+            <div class="info-title">Jogador atual</div>
+            <div class="player-info">
+                <div class="player-name" id="playerName">Jogador 1 (X)</div>
+                <div class="player-symbol x" id="playerSymbol">X</div>
+            </div>
+        </div>
+
+        <div class="dice-section">
+            <div class="dice-box" id="diceBox">-</div>
+            <button class="dice-button" id="rollButton">Tirar Dado</button>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="info-section rules-section">
+            <div class="info-title">Regras do Jogo</div>
+            <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
+                ✓ Tire o dado e clique na casa vazia que quiser na coluna sorteada — a marca fica onde você clicar<br>
+                ✓ Números à esquerda são as linhas (1 topo, 3 base)<br>
+                ✓ Vitórias horizontais/diagonais não cruzam a barreira (entre colunas 3 e 4)<br>
+                ✓ Coluna cheia no dado: passa a vez para o oponente · Primeira sequência de 3 vence
+            </p>
+        </div>
+
+        <button class="reset-button" id="resetButton">Novo Jogo</button>
+    </div>
+
+    <div id="gameModal" class="game-modal" aria-hidden="true">
+        <div class="game-modal__backdrop" id="gameModalBackdrop"></div>
+        <div
+            class="game-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gameModalTitle"
+            aria-describedby="gameModalSubtitle"
+        >
+            <div class="game-modal__burst" aria-hidden="true"></div>
+            <div class="game-modal__icon" id="gameModalIcon" aria-hidden="true">🏆</div>
+            <h2 class="game-modal__title" id="gameModalTitle">Fim de jogo</h2>
+            <p class="game-modal__subtitle" id="gameModalSubtitle"></p>
+            <button type="button" class="game-modal__btn" id="gameModalBtn">Jogar de novo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
